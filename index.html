@@ -122,7 +122,7 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
 <div id="pl" aria-hidden="true"><div><img src="img/logo.png" alt=""><p>nhong nhong nhong…</p></div></div>
 <header class="nav" id="nav"><div class="wrap">
   <a class="brand" href="#top" aria-label="Cà Nhong – trang chủ"><img src="img/logo.png" alt="Logo Cà Nhong" width="48" height="48"><span><b>Cà Nhong</b><small>Coffee · Decor · Chánh Nghĩa</small></span></a>
-  <nav class="links" aria-label="Điều hướng chính"><a href="#menu">Menu</a><a href="#dac-biet">Essentials</a><a href="#hanh-trinh">Hành trình</a><a href="#dat-ban">Đặt bàn</a><a href="#khong-gian">Không gian</a><a href="#lien-he">Liên hệ</a></nav>
+  <nav class="links" aria-label="Điều hướng chính"><a href="#menu">Menu</a><a href="#noel">Noel</a><a href="#dac-biet">Essentials</a><a href="#hanh-trinh">Hành trình</a><a href="#dat-ban">Đặt bàn</a><a href="#lien-he">Liên hệ</a></nav>
   <span class="status" id="status"><i></i><span>Đang mở cửa</span></span>
   <button class="btn cartbtn" id="openCart" aria-label="Mở giỏ hàng">Giỏ hàng <span id="cartCount">0</span></button>
 </div></header>
@@ -263,6 +263,43 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
       <div class="sg-price"><b id="sgPrice"></b><button class="btn hot" id="sgAdd">Thêm vào giỏ</button></div>
       <div class="sg-thumbs" id="sgThumbs" role="group" aria-label="Chọn món signature"></div>
       <div class="sg-bar"><i id="sgBar"></i></div>
+    </div>
+  </div>
+</section>
+<style>
+#noel{background:radial-gradient(80% 90% at 15% 20%,#5c5b39 0,var(--olive) 50%,#2f2f1c 100%);color:#f3ead7;overflow:hidden;position:relative}
+#noel h2{color:#fff}#noel .lead{color:#e4dcc4}#noel .kicker{color:#f0d9b5}
+#noel::before{content:"✦  ✦     ✦   ✦    ✦";position:absolute;top:24px;right:6vw;font-size:22px;letter-spacing:.6em;color:#f0d9b555;white-space:pre}
+.nl{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,72px);align-items:center}
+.nvid{position:relative;justify-self:center;width:min(360px,100%);aspect-ratio:9/16;border-radius:999px 999px 28px 28px;overflow:hidden;box-shadow:0 0 0 8px #f3ead7,0 40px 80px -24px #000c}
+.nvid video{width:100%;height:100%;object-fit:cover;display:block}
+.nvid span{position:absolute;left:14px;bottom:14px;background:#f3ead7;color:var(--olive);font:700 14px "Mali",cursive;padding:5px 12px;border-radius:999px}
+.ncards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.nc{background:#f3ead7;color:var(--ink);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 20px 40px -20px #000a;transition:transform .3s}
+.nc:hover{transform:translateY(-6px) rotate(-.6deg)}
+.nc img{aspect-ratio:1;object-fit:cover;width:100%}
+.nc>div{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.nc b{font:400 15px/1.25 "Bungee",sans-serif;color:var(--brown)}
+.nc small{color:var(--soft);font-size:13px}
+.nc .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:8px}
+.nc .row strong{color:var(--brown);white-space:nowrap}
+nav.links a{white-space:nowrap;padding:10px 11px}
+@media(max-width:1240px){.brand small{display:none}}
+@media(max-width:880px){.nl{grid-template-columns:minmax(0,1fr)}.nvid{width:min(300px,78vw)}}
+@media(max-width:700px){.ncards{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 14px;scrollbar-width:none}.ncards::-webkit-scrollbar{display:none}.nc{flex:0 0 62%;scroll-snap-align:center}}
+</style>
+<section class="band" id="noel">
+  <div class="wrap nl">
+    <div class="nvid rv"><video id="noelV" muted loop playsinline autoplay preload="metadata" poster="img/noel-poster.jpg" aria-label="Reel Giáng sinh của Cà Nhong: cà phê kem cacao, kem matcha, americano chanh, matcha latte"><source src="img/noel-reel.mp4" type="video/mp4"></video><span>Merry Christmas from Nhong</span></div>
+    <div class="rv">
+      <div class="kicker">đông về có Nhong</div>
+      <h2>Giáng sinh trong ly</h2>
+      <p class="lead">Nắng xiên qua rèm, ly lạnh trên khay.<br>Kem cacao béo, matcha xanh ngay.<br>Noel năm nay, ghé Nhong một ngày.</p>
+      <div class="ncards">
+        <article class="nc"><img src="img/kem-matcha.jpg" alt="Sữa tươi kem matcha của Cà Nhong" loading="lazy"><div><b>Sữa tươi kem matcha</b><small>Kem matcha bông xốp trên sữa lạnh</small><div class="row"><strong>45.000₫</strong><button class="plus" data-add="t5" aria-label="Thêm Sữa tươi kem matcha">+</button></div></div></article>
+        <article class="nc"><img src="img/americano-chanh.jpg" alt="Americano chanh bên rèm sọc ở Cà Nhong" loading="lazy"><div><b>Americano chanh</b><small>Đậm, chua nhẹ, lát chanh mát</small><div class="row"><strong>39.000₫</strong><button class="plus" data-add="d7" aria-label="Thêm Americano chanh">+</button></div></div></article>
+        <article class="nc"><img src="img/matcha-latte.jpg" alt="Matcha latte đá của Cà Nhong mùa Giáng sinh" loading="lazy"><div><b>Matcha latte</b><small>Matcha xanh, sữa tươi, ít ngọt</small><div class="row"><strong>45.000₫</strong><button class="plus" data-add="t4" aria-label="Thêm Matcha latte">+</button></div></div></article>
+      </div>
     </div>
   </div>
 </section>
@@ -939,7 +976,9 @@ const MENU=[
  {id:'t1',cat:'tra',n:'Trà đào xiên que',p:45000,img:'tra-trai-cay-xien',d:'Trà đào thơm, que xiên đào, thạch xoài và mứt đặt trên miệng ly.',tag:'Signature'},
  {id:'t2',cat:'tra',n:'Trà dưa leo muối ớt',p:39000,img:'tra-dua-leo',d:'Trà vàng mát lạnh, lát dưa leo rắc muối ớt chua cay nhẹ.',tag:'Mới'},
  {id:'t3',cat:'tra',n:'Trà sữa trân châu',p:39000,img:'tra-sua-tran-chau',d:'Trà sữa béo vừa, trân châu đen dẻo.'},
- {id:'t4',cat:'tra',n:'Matcha latte',p:45000,cup:['#6f9a4c','#eef3df'],d:'Matcha và sữa tươi, ít ngọt.'},
+ {id:'t4',cat:'tra',n:'Matcha latte',p:45000,img:'matcha-latte',d:'Matcha xanh, sữa tươi, ít ngọt.'},
+ {id:'t5',cat:'tra',n:'Sữa tươi kem matcha',p:45000,img:'kem-matcha',d:'Kem matcha bông xốp phủ trên sữa tươi lạnh.',tag:'Mùa Noel'},
+ {id:'d7',cat:'cafe',n:'Americano chanh',p:39000,img:'americano-chanh',d:'Americano đậm, thêm lát chanh chua nhẹ, mát.'},
  {id:'k1',cat:'khac',n:'Cacao đá',p:39000,cup:['#4a2410','#b07a52'],d:'Cacao đậm, sữa, đá.'}
 ];
 const COMBOS=[
@@ -958,7 +997,7 @@ const cup=([a,b],k)=>`<svg viewBox="0 0 200 200" role="img" aria-label="Minh ho�
 const ph=(it,k)=>it.img?`<img src="${IMG(it.img)}" alt="${esc(it.n)} – Cà Nhong Thủ Dầu Một" loading="lazy" width="900" height="900">`:cup(it.cup,k);
 
 // marquee
-const MQ=[['s-doi-nhong','Đội Nhong'],['tra-trai-cay-xien','Trà xiên trái cây'],['ke-den-decor','Kệ Essentials'],['monstera-nang','Nắng chiều'],['s-nhong-chao','nhong nhong nhong'],['ca-phe-kem-cacao','Kem cacao'],['cau-thang-xoan','Cầu thang xoắn'],['loading-60','Loading 60%']];
+const MQ=[['s-doi-nhong','Đội Nhong'],['tra-trai-cay-xien','Trà xiên trái cây'],['ke-den-decor','Kệ Essentials'],['monstera-nang','Nắng chiều'],['s-nhong-chao','nhong nhong nhong'],['ca-phe-kem-cacao','Kem cacao'],['cau-thang-xoan','Cầu thang xoắn'],['americano-chanh','Bên rèm sọc'],['kem-matcha','Kem matcha'],['loading-60','Loading 60%']];
 const MQ2=[['coming-soon-trong-nha','Coming soon'],['goc-sofa-da','Sofa da'],['quay-bar-faema','Quầy pha'],['hai-ly-ca-nhong','Hai ly cho hai đứa'],['mat-tien-thi-cong','Ngày thi công'],['tra-sua-tran-chau','Trà sữa trân châu'],['goc-essentials','Get some Essentials'],['loading-60','Loading 60%']];
 const fig=(a,dup)=>a.map(([f,c])=>`<figure${dup?' aria-hidden="true"':''}><img src="${IMG(f)}" alt="${dup?'':esc(c)+' – Cà Nhong'}" loading="lazy"><figcaption>${esc(c)}</figcaption></figure>`).join('');
 const W0=['Coffee · Decor','nắng bay qua rèm','Ghé Nhong nha','ly đỏ in tên','Chill chút thôi','nhong nhong nhong','Uống rồi ngắm chơi','một góc nhỏ xinh'];
@@ -1101,6 +1140,7 @@ if(!still&&'IntersectionObserver' in window){const io=new IntersectionObserver(e
  // tải trước ảnh kế tiếp
  S.forEach(s=>{const im=s.querySelector('img');if(im.loading==='lazy')setTimeout(()=>{im.loading='eager'},2500)});
  bar();}}
+{const v=$('noelV');if(v){if(still){v.removeAttribute('autoplay');v.pause();}else if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(en=>{en.isIntersecting?v.play().catch(()=>{}):v.pause()}),{threshold:.25}).observe(v);}}}
 // ===== Màn chờ =====
 {const pl=$('pl');const done=()=>pl&&pl.classList.add('done');addEventListener('load',done);setTimeout(done,1600);}
 // ===== Signature: tự chuyển món =====
