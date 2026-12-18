@@ -519,7 +519,7 @@ header.nav.sc .cartbtn{background:var(--brown);border-color:var(--brown)}
     shop: 'Cà Nhong',                    // ✏️
     phone: '0900000000',                 // ✏️
     zalo: 'https://zalo.me/0900000000',  // ✏️
-    domain: 'tutiensinhtts-ux.github.io/cannhong',                // ✏️ tên miền có worker /api/*
+    domain: 'canhong.vn',                // ✏️ tên miền có worker /api/*
     prefix: 'CN',                        // ✏️ = ORDER_PREFIX của worker
     open: '07:00', close: '22:00', stepMin: 30, // ✏️ giờ nhận khách
     areas: ['Tầng trệt (sofa, kệ decor)', 'Tầng lầu', 'Không yêu cầu'],          // ✏️ (spa: ['Phòng đơn','Phòng đôi'])
@@ -1028,7 +1028,7 @@ $('coLoc').onclick=()=>{const b=$('coLoc'),m=$('coLocMsg');if(!navigator.geoloca
  $('coLocT').textContent='Đang lấy vị trí…';
  navigator.geolocation.getCurrentPosition(p=>{loc={lat:+p.coords.latitude.toFixed(6),lng:+p.coords.longitude.toFixed(6)};const km=distKm(SHOPLL[0],SHOPLL[1],loc.lat,loc.lng);b.classList.add('got');$('coLocT').textContent='Đã gửi vị trí ✓';m.textContent=`Cách quán khoảng ${km.toFixed(1)} km${km>5?', hơi xa, Nhong sẽ báo phí giao khi gọi xác nhận.':'.'}`;},
   ()=>{$('coLocT').textContent='Gửi vị trí hiện tại của tôi';m.textContent='Chưa lấy được vị trí (có thể bạn chưa cho phép). Không sao, nhập địa chỉ kỹ giúp Nhong nha.';},{enableHighAccuracy:true,timeout:12000,maximumAge:60000});};
-const API=/(^|\.)tutiensinhtts-ux\.github\.io/cannhong$/.test(location.hostname)?'/api/order':'https://tutiensinhtts-ux.github.io/cannhong/api/order';
+const API=/(^|\.)canhong\.vn$/.test(location.hostname)?'/api/order':'https://canhong.vn/api/order'; // ✏️ đổi khi có tên miền + bot
 async function sendOrder(payload){const ac=new AbortController();const tm=setTimeout(()=>ac.abort(),10000);try{const r=await fetch(API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(payload),signal:ac.signal});const j=await r.json().catch(()=>({}));return {ok:r.ok&&j.ok,error:j.error,reason:j.reason,items:j.items};}catch(e){return {ok:false,error:'network'};}finally{clearTimeout(tm);}}
 /* ===== Trạng thái từ bot: món tạm hết (/hethang) & tạm ngưng nhận đơn (/dong) ===== */
 const STATUS_API=API.replace(/order$/,'status');let SOLD=new Set(),SHOP_OPEN=true,SHOP_WHY='';
